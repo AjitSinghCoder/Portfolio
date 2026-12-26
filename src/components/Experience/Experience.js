@@ -26,11 +26,11 @@ function Experience() {
   }, []);
 
   return (
-    <section id="experience" className="section" style={{ paddingTop: "7rem" }}>
+    <section id="experience" className="section">
       <div className="wrap">
         <span className="section-label">Experience</span>
         <h2 className="section-title">Where I've worked.</h2>
-        <p className="section-desc" style={{ marginBottom: "5rem" }}>
+        <p className="section-desc">
           Professional roles where I've shipped backend systems that run in production at scale.
         </p>
 

@@ -53,16 +53,16 @@ function Navbar() {
     <nav className={`nav-root ${scrolled ? "scrolled" : ""}`} role="navigation" aria-label="Main navigation">
       <div className="nav-inner">
         {/* Logo */}
-        <Link to="/" className="nav-logo" style={{ fontSize: "0.95rem", textDecoration: "none" }}>
+        <Link to="/" className="nav-logo">
           ajitkrsingh841@gmail.com
         </Link>
 
-        {/* Desktop links */}
+        {/* Desktop & mobile menu links */}
         <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
           {NAV_LINKS.map(({ label, to }) => (
-            <li key={to}>
+            <li key={to} className="nav-link-item">
               {isResumePage ? (
-                <Link to={`/${to}`} className="">{label}</Link>
+                <Link to={`/${to}`} onClick={() => setMenuOpen(false)}>{label}</Link>
               ) : (
                 <a
                   href={to}
@@ -80,20 +80,20 @@ function Navbar() {
           ))}
 
           {/* Social Icons */}
-          <li style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginLeft: '0.5rem', marginRight: '0.5rem' }}>
-            <a href="https://github.com/AjitSinghCoder" target="_blank" rel="noreferrer" style={{ color: "var(--text-1)", transition: "color 0.2s", display: 'flex', alignItems: 'center' }} onMouseOver={e => e.currentTarget.style.color = "var(--accent)"} onMouseOut={e => e.currentTarget.style.color = "var(--text-1)"}>
+          <li className="nav-socials">
+            <a href="https://github.com/AjitSinghCoder" target="_blank" rel="noreferrer" aria-label="GitHub">
               <FiGithub size={20} />
             </a>
-            <a href="https://www.linkedin.com/in/ajitsingh841/" target="_blank" rel="noreferrer" style={{ color: "var(--text-1)", transition: "color 0.2s", display: 'flex', alignItems: 'center' }} onMouseOver={e => e.currentTarget.style.color = "var(--accent)"} onMouseOut={e => e.currentTarget.style.color = "var(--text-1)"}>
+            <a href="https://www.linkedin.com/in/ajitsingh841/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
               <FiLinkedin size={20} />
             </a>
-            <a href={`tel:${ABOUT_DATA.phone.replace(/\s+/g, '')}`} style={{ color: "var(--text-1)", transition: "color 0.2s", display: 'flex', alignItems: 'center' }} onMouseOver={e => e.currentTarget.style.color = "var(--accent)"} onMouseOut={e => e.currentTarget.style.color = "var(--text-1)"}>
+            <a href={`tel:${ABOUT_DATA.phone.replace(/\s+/g, '')}`} aria-label="Phone">
               <FiPhone size={20} />
             </a>
           </li>
 
           {/* Theme Toggle Button */}
-          <li>
+          <li className="nav-theme-item">
             <button
               className="theme-toggle-btn"
               onClick={toggleTheme}
@@ -104,8 +104,8 @@ function Navbar() {
             </button>
           </li>
 
-          <li>
-            <Link to="/resume" className="nav-cta" style={{ color: 'var(--text-1)', borderColor: 'var(--text-1)' }}>
+          <li className="nav-cta-item">
+            <Link to="/resume" className="nav-cta" onClick={() => setMenuOpen(false)}>
               Resume
             </Link>
           </li>

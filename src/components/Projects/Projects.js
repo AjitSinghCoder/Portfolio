@@ -8,7 +8,7 @@ function Projects() {
     <main>
       <div className="bg-grid" aria-hidden="true" />
 
-      <section id="project" className="section" style={{ paddingTop: "7rem" }}>
+      <section id="project" className="section">
         <div className="wrap">
           <span className="section-label">Projects</span>
           <h1 className="section-title">Things I've built.</h1>
@@ -18,21 +18,33 @@ function Projects() {
           </p>
 
           {/* Featured projects — full-width cards */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem", marginBottom: "1.5rem" }}>
+          <div className="projects-featured-list">
             {PROJECTS.filter(p => p.featured).map((project, i) => (
               <SpotlightCard key={i} style={{ display: "block" }}>
-                <div style={{ padding: '2.5rem' }}>
-                  <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem", marginBottom: "1rem" }}>
-                    <div className="project-icon">{project.icon}</div>
-                    <div style={{ flex: 1 }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                <div className="project-featured-inner">
+                  <div className="project-featured-layout">
+                    <div className="project-featured-top">
+                      <div className="project-icon">{project.icon}</div>
+                      <div className="project-links project-links-mobile">
+                        {project.github && (
+                          <a href={project.github} target="_blank" rel="noreferrer" aria-label="Source code">
+                            <FiGithub />
+                          </a>
+                        )}
+                        {project.demo && (
+                          <a href={project.demo} target="_blank" rel="noreferrer" aria-label="Live demo">
+                            <FiExternalLink />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                    <div className="project-featured-body">
+                      <div className="project-featured-head">
                         <div>
                           <h2 className="project-name">{project.title}</h2>
-                          <p style={{ fontFamily: "var(--mono)", fontSize: "0.78rem", color: "var(--accent)", marginBottom: "0.75rem" }}>
-                            {project.subtitle}
-                          </p>
+                          <p className="project-subtitle">{project.subtitle}</p>
                         </div>
-                        <div className="project-links">
+                        <div className="project-links project-links-desktop">
                           {project.github && (
                             <a href={project.github} target="_blank" rel="noreferrer" aria-label="Source code">
                               <FiGithub />
@@ -48,17 +60,11 @@ function Projects() {
 
                       <p className="project-desc" style={{ marginBottom: "1rem" }}>{project.description}</p>
 
-                      <ul style={{
-                        listStyle: "none", padding: 0, margin: "0 0 1.25rem 0",
-                        display: "flex", flexDirection: "column", gap: "0.5rem"
-                      }}>
+                      <ul className="project-bullets">
                         {project.bullets.map((b, bi) => (
-                          <li key={bi} style={{
-                            display: "flex", gap: "0.65rem",
-                            fontSize: "0.88rem", color: "var(--text-2)", lineHeight: 1.55
-                          }}>
-                            <span style={{ color: "var(--accent)", marginTop: "0.1rem", flexShrink: 0 }}>▸</span>
-                            {b}
+                          <li key={bi}>
+                            <span className="project-bullet-icon" aria-hidden="true">▸</span>
+                            <span>{b}</span>
                           </li>
                         ))}
                       </ul>
@@ -79,7 +85,7 @@ function Projects() {
           <div className="projects-grid">
             {PROJECTS.filter(p => !p.featured).map((project, i) => (
               <SpotlightCard key={i}>
-                <div style={{ padding: '2rem', height: '100%', display: 'flex', flexDirection: 'column' }}>
+                <div className="project-card-inner">
                   <div className="project-header">
                     <div className="project-icon">{project.icon}</div>
                     <div className="project-links">
@@ -97,9 +103,7 @@ function Projects() {
                   </div>
 
                   <h2 className="project-name">{project.title}</h2>
-                  <p style={{ fontFamily: "var(--mono)", fontSize: "0.78rem", color: "var(--accent)", marginBottom: "0.75rem" }}>
-                    {project.subtitle}
-                  </p>
+                  <p className="project-subtitle">{project.subtitle}</p>
                   <p className="project-desc">{project.description}</p>
 
                   <div className="project-tech">
