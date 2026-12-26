@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { FiArrowRight, FiDownload, FiTerminal } from "react-icons/fi";
 import { SiLeetcode, SiGeeksforgeeks, SiHackerrank } from "react-icons/si";
 import { HERO_DATA, SKILLS_PREVIEW } from "../../config/data";
+import resumePdf from "../../Assets/resume1.pdf";
 
 function Home() {
   return (
@@ -18,7 +19,7 @@ function Home() {
           {/* Status badge */}
           <div className="hero-status">
             <span className="glow-dot" aria-hidden="true" />
-            Open to senior backend / Tech lead roles
+            <span>Open to senior backend / Tech lead roles</span>
           </div>
 
           {/* Greeting */}
@@ -36,7 +37,7 @@ function Home() {
           </p>
 
           {/* Skill pills */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "2.5rem" }}>
+          <div className="hero-skills">
             {SKILLS_PREVIEW.map(s => (
               <span key={s} className="badge-tech">{s}</span>
             ))}
@@ -51,7 +52,7 @@ function Home() {
               My Experience
             </a>
             <a
-              href="/resume1.pdf"
+              href={resumePdf}
               target="_blank"
               rel="noreferrer"
               className="btn-outline-custom"
@@ -62,8 +63,6 @@ function Home() {
               <FiTerminal /> Do something Crazy
             </Link>
           </div>
-
-
 
           {/* Stats */}
           <div className="hero-stats">
@@ -82,14 +81,14 @@ function Home() {
             <div className="stat-item">
               <span className="stat-num">1000+</span>
               <span className="stat-label">DSA Problems</span>
-              <div style={{ display: "flex", gap: "0.75rem", marginTop: "0.5rem" }}>
-                <a href="https://leetcode.com/u/ajitkrsingh841/" target="_blank" rel="noreferrer" style={{ color: "#FFA116", transition: "transform 0.2s" }} onMouseOver={e => e.currentTarget.style.transform = "translateY(-2px)"} onMouseOut={e => e.currentTarget.style.transform = "translateY(0)"}>
+              <div className="stat-socials">
+                <a href="https://leetcode.com/u/ajitkrsingh841/" target="_blank" rel="noreferrer" aria-label="LeetCode" style={{ color: "#FFA116" }}>
                   <SiLeetcode size={20} />
                 </a>
-                <a href="https://www.geeksforgeeks.org/profile/ajit7367091304" target="_blank" rel="noreferrer" style={{ color: "#2F8D46", transition: "transform 0.2s" }} onMouseOver={e => e.currentTarget.style.transform = "translateY(-2px)"} onMouseOut={e => e.currentTarget.style.transform = "translateY(0)"}>
+                <a href="https://www.geeksforgeeks.org/profile/ajit7367091304" target="_blank" rel="noreferrer" aria-label="GeeksforGeeks" style={{ color: "#2F8D46" }}>
                   <SiGeeksforgeeks size={20} />
                 </a>
-                <a href="https://www.hackerrank.com/profile/ajit7367091304" target="_blank" rel="noreferrer" style={{ color: "#00EA64", transition: "transform 0.2s" }} onMouseOver={e => e.currentTarget.style.transform = "translateY(-2px)"} onMouseOut={e => e.currentTarget.style.transform = "translateY(0)"}>
+                <a href="https://www.hackerrank.com/profile/ajit7367091304" target="_blank" rel="noreferrer" aria-label="HackerRank" style={{ color: "#00EA64" }}>
                   <SiHackerrank size={20} />
                 </a>
               </div>
@@ -97,7 +96,7 @@ function Home() {
           </div>
         </div>
       </section>
-    </main >
+    </main>
   );
 }
 

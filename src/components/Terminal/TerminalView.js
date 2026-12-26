@@ -4,7 +4,7 @@ import { ABOUT_DATA, EXPERIENCES, PROJECTS, SKILL_GROUPS } from "../../config/da
 
 const Banner = () => (
   <div className="terminal-banner">
-    <pre style={{ margin: 0 }}>
+    <pre className="terminal-banner-pre">
 {`   _____    _ _ _      ____  _____ 
   /  _  \\  (_) (_)    / __ \\/ ____|
  |  _  | | | | | |   | |  | \\___ \\ 
@@ -204,7 +204,7 @@ function TerminalView() {
             className="terminal-back-btn" 
             onClick={(e) => { e.stopPropagation(); navigate("/"); }}
           >
-            ← Back to Portfolio
+            ← Back
           </button>
           <div className="terminal-title">ajit@portfolio: ~</div>
         </div>
@@ -238,6 +238,10 @@ function TerminalView() {
                 className="terminal-input"
                 spellCheck="false"
                 autoComplete="off"
+                autoCapitalize="none"
+                autoCorrect="off"
+                inputMode="text"
+                aria-label="Terminal command input"
                 autoFocus
               />
             </div>

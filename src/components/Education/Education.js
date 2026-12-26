@@ -3,7 +3,7 @@ import { CERTIFICATIONS, ACHIEVEMENTS, ABOUT_DATA } from "../../config/data";
 
 function Education() {
   return (
-    <section className="section" style={{ paddingTop: "5rem", paddingBottom: "7rem" }}>
+    <section className="section education-section">
       <div className="wrap">
         <div className="edu-cert-grid">
           {/* Education */}

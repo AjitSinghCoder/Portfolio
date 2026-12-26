@@ -9,7 +9,7 @@ function About() {
       <div className="bg-grid" aria-hidden="true" />
 
       {/* ── ABOUT ── */}
-      <section id="about" className="section" style={{ paddingTop: "7rem" }}>
+      <section id="about" className="section">
         <div className="wrap">
           <span className="section-label">About</span>
           <h1 className="section-title">The person behind the code.</h1>
@@ -23,7 +23,7 @@ function About() {
               <p dangerouslySetInnerHTML={{ __html: ABOUT_DATA.bio4 }}></p>
 
               {/* quick facts */}
-              <div className="quick-facts" style={{ marginTop: "2rem" }}>
+              <div className="quick-facts">
                 <div className="fact-item">
                   <span className="fact-label">Location</span>
                   <span className="fact-value">{ABOUT_DATA.location}</span>
@@ -39,7 +39,7 @@ function About() {
                 <div className="fact-item">
                   <span className="fact-label">Email</span>
                   <span className="fact-value">
-                    <a href={`mailto:${ABOUT_DATA.email}`} style={{ color: "var(--accent)", textDecoration: "none" }}>
+                    <a className="fact-link" href={`mailto:${ABOUT_DATA.email}`}>
                       {ABOUT_DATA.email}
                     </a>
                   </span>
@@ -47,7 +47,7 @@ function About() {
                 <div className="fact-item">
                   <span className="fact-label">Phone</span>
                   <span className="fact-value">
-                    <a href={`tel:${ABOUT_DATA.phone.replace(/\s+/g, '')}`} style={{ color: "var(--accent)", textDecoration: "none" }}>
+                    <a className="fact-link" href={`tel:${ABOUT_DATA.phone.replace(/\s+/g, '')}`}>
                       {ABOUT_DATA.phone}
                     </a>
                   </span>

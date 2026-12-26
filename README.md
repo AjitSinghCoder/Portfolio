@@ -14,7 +14,7 @@ Personal portfolio website featuring resume, skills, projects, and contact infor
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v14 or higher)
+- [Node.js](https://nodejs.org/) (v18 or higher; v22 LTS recommended)
 - [npm](https://www.npmjs.com/) (usually comes with Node.js)
 
 ### Installation
